@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uploaded Timetable</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #eef1f5; }
+        table {
+            border-collapse: collapse; width: 100%;
+            background: white; margin-bottom: 40px;
+        }
+        th, td {
+            border: 1px solid #ccc; padding: 10px; text-align: center;
+        }
+        th { background: #007bff; color: white; }
+        h2 { margin-bottom: 10px; }
+
+        .duties-box {
+            padding: 20px; background: white; border-radius: 10px;
+            box-shadow: 0 0 10px #bbb;
+        }
+        .free {
+            background: #c8f7c5; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📘 Uploaded Timetable</h2>
+
+<table>
+    <thead>
+        <tr>
+            {% for key in data[0].keys() %}
+            <th>{{ key }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for row in data %}
+        <tr>
+            {% for cell in row.values() %}
+            <td>{{ cell }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+<h2>🟢 Auto-Generated Duties (Free Slots)</h2>
+
+<div class="duties-box">
+    {% if duties %}
+        <table>
+            <tr>
+                <th>Faculty</th>
+                <th>Day</th>
+                <th>Free Time</th>
+            </tr>
+
+            {% for d in duties %}
+            <tr class="free">
+                <td>{{ d.faculty }}</td>
+                <td>{{ d.day }}</td>
+                <td>{{ d.time }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No free hours found.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

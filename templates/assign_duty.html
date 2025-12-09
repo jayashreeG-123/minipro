@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assign Duty</title>
+    <style>
+        body { font-family: Arial,sans-serif; background:#b5c3d8; padding:25px; }
+        .container { background:#e6f0ff; padding:20px; border-radius:10px; width:400px; margin:auto; }
+        label { display:block; margin-top:10px; }
+        input, select { width:100%; padding:8px; margin-top:5px; border-radius:5px; border:1px solid #ccc; }
+        .btn { margin-top:15px; padding:10px; background:#77a0cb; color:#0e1111; border:none; border-radius:5px; cursor:pointer; width:100%; }
+        .btn:hover { background:#0056b3; color:white; }
+        .flash { margin-bottom:15px; padding:10px; border-radius:5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Assign Duty</h2>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category,msg in messages %}
+                <div class="flash {{ category }}">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Invigilator</label>
+        <select name="invigilator" required>
+            <option value="">--Select--</option>
+            {% for inv in invigilators %}
+                <option value="{{ inv.ID }}">{{ inv.Name }} ({{ inv.Department }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Exam Name</label>
+        <input type="text" name="exam" required>
+
+        <label>Date</label>
+        <input type="date" name="date" required>
+
+        <label>Time (HH:MM-HH:MM, max 16:00)</label>
+        <input type="text" name="time" placeholder="08:00-12:00" required>
+
+        <button class="btn" type="submit">Assign</button>
+    </form>
+
+    <br>
+    <a href="/dashboard">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ADD INVIGILATOR</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>Add New Invigilator</header>
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <form method="POST">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter invigilator name" required>
+        <label>Department</label>
+        <input type="text" name="department" placeholder="Enter department" required>
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter email" required>
+        <input type="submit" value="Add Invigilator">
+    </form>
+    <div style="margin-top:10px;">
+        <a class="button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>

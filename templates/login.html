@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login - Invigilator Duty</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Full-screen gradient background */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #564caf, #81C784);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Login card */
+        .login-card {
+            background-color: rgb(255, 255, 255);
+            padding: 40px 35px;
+            border-radius: 15px;
+            box-shadow: 0 15px 25px rgba(116, 29, 29, 0.3);
+            width: 350px;
+            text-align: center;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        /* Animation */
+        @keyframes slideIn {
+            0% { transform: translateY(-50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .login-card h2 {
+            margin-bottom: 30px;
+            color: #0f0c0c;
+        }
+
+        .login-card input {
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .login-card input:focus {
+            border-color: #8caf4c;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+        }
+
+        .login-card button {
+            width: 95%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #af4c87;
+            border: none;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .login-card button:hover {
+            background-color: #6a8d6c;
+        }
+
+        .flash-message {
+            color: rgb(173, 110, 110);
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 13px;
+        }
+
+        .login-card .info-text {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #080808;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>Admin Login</h2>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required><br>
+            <input type="password" name="password" placeholder="Password" required><br>
+            <button type="submit">Login</button>
+        </form>
+        <div class="info-text">Use admin / admin123</div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flash-message">
+            {% for message in messages %}
+              {{ message }}
+            {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+    </div>
+    <footer>
+        &copy; 2025 Invigilator Duty Management
+    </footer>
+</body>
+</html>

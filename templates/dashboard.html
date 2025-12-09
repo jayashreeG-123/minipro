@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial,sans-serif; background: #b5c3d8; margin:0; padding:0; }
+        .header { background: #77a0cb; color: rgb(175,190,160); padding:15px 20px; font-size:22px; font-weight:bold; }
+        .container { padding:25px; }
+        .section-title { font-size:20px; margin-bottom:10px; font-weight:bold; }
+        .btn { display:inline-block; padding:8px 14px; background:#779ac0; color:#0e1111; border-radius:5px; text-decoration:none; margin-bottom:10px; }
+        .btn:hover { background:#0056b3; }
+        table { width:100%; border-collapse:collapse; background:#b6ddf5; margin-bottom:25px; box-shadow:0 0 8px #ccc; }
+        th, td { padding:10px; border:1px solid #ccc; text-align:center; }
+        th { background:#007bff; color:white; }
+        .delete-btn { color:red; font-weight:bold; text-decoration:none; }
+        .delete-btn:hover { color:darkred; }
+        .flash { margin-bottom:15px; padding:10px; border-radius:5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #cce5ff; color: #004085; }
+    </style>
+</head>
+<body>
+
+<div class="header">Admin Dashboard</div>
+
+<div class="container">
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category,msg in messages %}
+                <div class="flash {{ category }}">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Buttons -->
+    <a href="/add_invigilator" class="btn">+ Add Invigilator</a>
+    <a href="/assign_duty" class="btn">+ Assign Duty</a>
+    <a href="/upload_timetable" class="btn">⬆ Upload Timetable</a>
+
+    <br><br>
+
+    <!-- Invigilators Table -->
+    <div class="section-title">Invigilators</div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Name</th><th>Department</th><th>Email</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inv in invigilators %}
+            <tr>
+                <td>{{ inv.ID }}</td>
+                <td>{{ inv.Name }}</td>
+                <td>{{ inv.Department }}</td>
+                <td>{{ inv.Email }}</td>
+                <td>
+                    <a href="/delete_invigilator/{{ inv.ID }}" class="delete-btn">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Duties Table -->
+    <div class="section-title">Assigned Duties</div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Invigilator</th><th>Exam</th><th>Date</th><th>Time</th><th>Notification</th><th>Message</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for duty in duties %}
+            <tr>
+                <td>{{ duty.ID }}</td>
+                <td>{{ duty.Invigilator }}</td>
+                <td>{{ duty.Exam }}</td>
+                <td>{{ duty.Date }}</td>
+                <td>{{ duty.Time }}</td>
+                <td>{{ duty.Notification }}</td>
+                <td>{{ duty.Message }}</td>
+                <td>
+                    <a href="/delete_duty/{{ duty.ID }}" class="delete-btn">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

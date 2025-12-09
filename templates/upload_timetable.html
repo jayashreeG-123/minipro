@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Timetable</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f0f2f5; padding:20px; }
+        .container { max-width:600px; margin:auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 10px #ccc;}
+        h2 { text-align:center; }
+        input[type=file] { display:block; margin:20px auto; }
+        input[type=submit] { display:block; margin:auto; padding:10px 20px; background:#007bff; color:white; border:none; border-radius:5px; cursor:pointer; }
+        input[type=submit]:hover { background:#0056b3; }
+        .btn-back { display:block; text-align:center; margin-top:20px; text-decoration:none; color:#fff; background:#6c757d; padding:8px 15px; border-radius:5px; }
+        .btn-back:hover { background:#5a6268; }
+        .flash { text-align:center; margin-bottom:15px; padding:10px; border-radius:5px; }
+        .flash.error { background:#f8d7da; color:#721c24; }
+        .flash.success { background:#d4edda; color:#155724; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Upload Invigilator Timetable</h2>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <input type="submit" value="Upload & Generate Duties">
+    </form>
+
+    <a href="{{ url_for('dashboard') }}" class="btn-back">Back to Dashboard</a>
+</div>
+</body>
+</html>
