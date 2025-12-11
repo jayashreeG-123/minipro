@@ -17,8 +17,8 @@ if not os.path.exists(UPLOAD_FOLDER):
 INVIGILATOR_FILE = 'add_invigilator.csv'
 DUTY_FILE = 'assign_duty.csv'
 
-EMAIL_ADDRESS = "jayashree13579g@gmail.com"  # Replace with your email
-EMAIL_PASSWORD = "ximxqmyttmdaynwz"      # Replace with app password
+EMAIL_ADDRESS = "example@gmail.com"  # Replace with your email
+EMAIL_PASSWORD = "password"      # Replace with app password
 
 # Create CSVs if not exist
 for file, headers in [(INVIGILATOR_FILE, ['ID','Name','Department','Email']),
