@@ -4,20 +4,22 @@
     <title>Assign Duty</title>
     <style>
         body { font-family: Arial,sans-serif; background:#b5c3d8; padding:25px; }
-        .container { background:#e6f0ff; padding:20px; border-radius:10px; width:400px; margin:auto; }
-        label { display:block; margin-top:10px; }
-        input, select { width:100%; padding:8px; margin-top:5px; border-radius:5px; border:1px solid #ccc; }
-        .btn { margin-top:15px; padding:10px; background:#77a0cb; color:#0e1111; border:none; border-radius:5px; cursor:pointer; width:100%; }
+        .container { background:#e6f0ff; padding:25px; border-radius:10px; width:450px; margin:auto; box-shadow:0 0 8px rgba(0,0,0,0.2);}
+        label { display:block; margin-top:12px; font-weight:bold; }
+        input, select { width:100%; padding:8px; margin-top:5px; border-radius:5px; border:1px solid #aaa; font-size:15px; }
+        .btn { margin-top:20px; padding:10px; background:#77a0cb; color:#0e1111; border:none; border-radius:5px; cursor:pointer; width:100%; font-size:16px; font-weight:bold;}
         .btn:hover { background:#0056b3; color:white; }
-        .flash { margin-bottom:15px; padding:10px; border-radius:5px; }
-        .success { background: #d4edda; color: #155724; }
-        .error { background: #f8d7da; color: #721c24; }
+        .flash { margin-bottom:15px; padding:10px; border-radius:5px; font-size:14px; }
+        .success { background:#d4edda; color:#155724; }
+        .error { background:#f8d7da; color:#721c24; }
+        a { text-decoration:none; color:#003d80; font-weight:bold;}
+        a:hover { color:#000; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>Assign Duty</h2>
+    <h2 style="text-align:center; color:#003d80;">Assign Duty</h2>
 
     <!-- Flash messages -->
     {% with messages = get_flashed_messages(with_categories=true) %}
@@ -28,10 +30,11 @@
         {% endif %}
     {% endwith %}
 
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
+
         <label>Invigilator</label>
         <select name="invigilator" required>
-            <option value="">--Select--</option>
+            <option value="">-- Select Invigilator --</option>
             {% for inv in invigilators %}
                 <option value="{{ inv.ID }}">{{ inv.Name }} ({{ inv.Department }})</option>
             {% endfor %}
@@ -40,17 +43,24 @@
         <label>Exam Name</label>
         <input type="text" name="exam" required>
 
-        <label>Date</label>
+        <label>Select Exam Date</label>
         <input type="date" name="date" required>
 
-        <label>Time (HH:MM-HH:MM, max 16:00)</label>
-        <input type="text" name="time" placeholder="08:00-12:00" required>
+        <label>Duty Time (HH:MM-HH:MM, Max 16:00)</label>
+        <input type="text" name="time" placeholder="08:00-12:00" 
+               pattern="[0-9]{2}:[0-9]{2}-[0-9]{2}:[0-9]{2}" 
+               title="Format must be HH:MM-HH:MM" required>
 
-        <button class="btn" type="submit">Assign</button>
+        <label>Optional Excel Upload</label>
+        <input type="file" name="excel_file" accept=".xlsx,.xls">
+
+        <button class="btn" type="submit">Assign Duty</button>
     </form>
 
     <br>
-    <a href="/dashboard">← Back to Dashboard</a>
+    <center>
+        <a href="/dashboard">← Back to Dashboard</a>
+    </center>
 </div>
 
 </body>
